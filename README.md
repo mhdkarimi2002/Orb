@@ -17,6 +17,17 @@ Open the URL Vite prints. The production build is in `dist/`. The lab runs witho
 
 To run the Chromium end-to-end tests, use `npx playwright install chromium` and `npm run test:e2e`. Set `REQUEST_LAB_CHROMIUM` to an installed Chromium executable to use that binary.
 
+## Run with Docker
+
+From the project directory, build and run the production image.
+
+```sh
+docker build -t request-lab .
+docker run --rm -p 127.0.0.1:8080:80 request-lab
+```
+
+Open [http://localhost:8080](http://localhost:8080). Press Ctrl+C to stop the container. Projects are saved in your browser for that URL.
+
 ## Try the home network lab
 
 Choose **Home network · digikala.com** under **Example labs**. With **Home PC** selected in the virtual **Browser**, type `digikala.com` and press Enter. The simulator defaults bare hostnames to HTTPS and loads a demo storefront with a synthetic catalog.
